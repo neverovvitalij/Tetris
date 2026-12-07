@@ -26,6 +26,6 @@ public class Piece
 
     public void ApplyRotation(int[,] newCells)
     {
-        Array.Copy(newCells, Cells, newCells.Length);
+        Cells = newCells;
     }
 }
