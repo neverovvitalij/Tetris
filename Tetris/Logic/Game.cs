@@ -74,4 +74,18 @@ public class Game
 
         if (canPlaceOrNote) _col += dCol;
     }
+
+    public void Rotate()
+    {
+        if (IsGameOver) return;
+
+        var rotatedCells = _currentPiece.GetRotatedCells();
+
+        bool canPlaceOrNote = CanPlace(rotatedCells);
+
+        if (canPlaceOrNote)
+        {
+            _currentPiece.ApplyRotation(rotatedCells);
+        }
+    }
 }

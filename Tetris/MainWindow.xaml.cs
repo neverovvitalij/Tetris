@@ -11,10 +11,9 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         var game = new Game();
-        for (int i = 0; i < 10; i++)
-        {
-            game.Move(-1);
-        }
+        
+            game.Rotate();
+
 
         // Фигура стартует в строке 0, до дна максимум ~19 шагов.
         // 25 тиков хватит, чтобы первая точно зафиксировалась.
