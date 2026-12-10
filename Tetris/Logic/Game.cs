@@ -5,7 +5,7 @@ public class Game
     private Random _random = new Random();
     private int _row;
     private int _col;
-    private Board _board = new Board();
+    public Board Board { get; private set; } = new Board();
     private Piece[] _templates =
         [
         new Piece(4, new int[,] { {1,0}, {1,1}, {1,2}, {1,3} }, 1), // I
@@ -38,8 +38,8 @@ public class Game
             var fieldRow = cells[y, 0] + _row + dRow;
             var fieldCol = cells[y, 1] + _col + dCol;
 
-            if (!_board.IsInside(fieldRow, fieldCol)) return false;
-            if (!_board.IsEmpty(fieldRow, fieldCol)) return false;
+            if (!Board.IsInside(fieldRow, fieldCol)) return false;
+            if (!Board.IsEmpty(fieldRow, fieldCol)) return false;
         }
         return true;
     }
@@ -59,10 +59,19 @@ public class Game
             {
                 var fieldRow = _currentPiece.Cells[i, 0] + _row;
                 var fieldCol = _currentPiece.Cells[i, 1] + _col;
-                _board.Field[fieldRow, fieldCol] = _currentPiece.ColorId;
+                Board.Field[fieldRow, fieldCol] = _currentPiece.ColorId;
             }
-            _board.ClearFullRows();
+            Board.ClearFullRows();
             SpawnPiece();
         }
+    }
+
+    public void Move(int dCol)
+    {
+        if(IsGameOver) return;
+
+        bool canPlaceOrNote = CanPlace(_currentPiece.Cells, dCol: dCol);
+
+        if (canPlaceOrNote) _col += dCol;
     }
 }
